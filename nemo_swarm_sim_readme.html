@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemo Swarm Isaac Sim 6.2.0 &amp; ROS 2 Jazzy Bridge — Complete Documentation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a31;
+      --surface-2: #182342;
+      --text: #e6ecf8;
+      --muted: #9fb0d0;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --border: #26355c;
+      --code-bg: #070b16;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 280px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    nav a {
+      display: block;
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+    nav a:hover {
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+    main {
+      flex: 1;
+      max-width: 1040px;
+      padding: 40px 44px 80px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 44px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1.12rem;
+      margin-top: 24px;
+      color: var(--text);
+    }
+    p, li { color: var(--text); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #7dd3fc;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #e2e8f0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .badge-pass {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .callout {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .callout.warn {
+      border-left-color: var(--warn);
+    }
+    .diagram {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre;
+      overflow-x: auto;
+      color: #bae6fd;
+    }
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      aside { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 24px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">Nemo Swarm Sim Docs</div>
+    <div class="brand-sub">Isaac Sim 6.2.0 &harr; ROS 2 Jazzy (WSL2)</div>
+    <nav>
+      <a href="#overview">1. System Overview</a>
+      <a href="#architecture">2. Architecture &amp; UDP Bridge</a>
+      <a href="#contract">3. Six-Point Simulator Contract</a>
+      <a href="#workspace">4. Files &amp; Workspace Layout</a>
+      <a href="#setup">5. Installation &amp; Build Tutorial</a>
+      <a href="#running">6. Running Dry Runs (Headless &amp; GUI)</a>
+      <a href="#verification">7. Verification &amp; Sign-Off Results</a>
+      <a href="#bridge-code">8. Reference: Bridge Runner Code</a>
+      <a href="#debugging">9. Debugging &amp; Troubleshooting</a>
+      <a href="#safety">10. Hardware &amp; Pre-Pool Safety</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>Nemo Swarm Isaac Sim Replica &amp; ROS 2 Bridge</h1>
+    <p class="lead">
+      Complete engineering README, architecture guide, step-by-step tutorial, verification record,
+      and troubleshooting playbook for running the 5-robot Nemo underwater swarm replica in
+      <strong>NVIDIA Isaac Sim 6.2.0 (Windows 11)</strong> bridged to <strong>ROS 2 Jazzy (Ubuntu 24.04 WSL2)</strong>.
+    </p>
+
+    <div class="callout">
+      <strong>Dry-Run Status:</strong> <span class="badge-pass">PASS</span>
+      All 5 robots (<code>nemo1</code>&ndash;<code>nemo5</code>) verified streaming <code>/nemoN/odom</code> at ~30 Hz,
+      <code>/nemo1/cmd</code> command loop verified, <code>0.5 s</code> timeout drag quiescence verified,
+      and <code>test_replica_parity.py</code> passed (2/2).
+    </div>
+
+    <h2 id="overview">1. System Overview</h2>
+    <p>
+      This project provides a contract-faithful simulation replica of the Nemo holonomic swarm so that
+      ROS 2 planners, controllers, and telemetry pipelines can be tested prior to hardware or pool trials.
+      Because Isaac Sim's bundled Windows Python environment does not directly ship a native <code>rclpy</code> +
+      <code>nemo_interfaces</code> build matching Ubuntu's ROS 2 Jazzy workspace, communication crosses the
+      Windows&ndash;WSL2 boundary via a lightweight JSON-over-UDP relay.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Host / Runtime</th>
+          <th>Key Components</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Physics &amp; Control</td>
+          <td>Windows 11 (<code>C:\isaacsim6_2\python.bat</code>)</td>
+          <td><code>nemo_swarm_sim.py</code>, <code>nemo_control_replica.py</code>, <code>run_nemo_swarm_sim.bat</code></td>
+          <td>100 Hz physics loop, ESP32-parity control, thruster/drag model, pose enqueueing.</td>
+        </tr>
+        <tr>
+          <td>UDP Bridge</td>
+          <td>Windows 11</td>
+          <td><code>ros2_sim_bridge_runner.py</code></td>
+          <td>Listens on UDP <code>15001</code> for commands; pushes poses to WSL2 UDP <code>15002</code>.</td>
+        </tr>
+        <tr>
+          <td>UDP &harr; ROS 2 Relay</td>
+          <td>WSL2 Ubuntu 24.04 (ROS 2 Jazzy)</td>
+          <td><code>~/ros2_ws/wsl_ros2_relay.py</code></td>
+          <td>Subscribes to <code>/nemoN/cmd</code>, applies delay/noise, publishes <code>/nemoN/odom</code> at ~30 Hz.</td>
+        </tr>
+        <tr>
+          <td>Interfaces</td>
+          <td>WSL2 Ubuntu 24.04 (<code>~/ros2_ws</code>)</td>
+          <td><code>nemo_interfaces/msg/NemoCommand</code>, <code>nav_msgs/Odometry</code></td>
+          <td>Typed ROS 2 message contract for holonomic swarm control and telemetry.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="architecture">2. Architecture &amp; UDP Bridge</h2>
+    <div class="diagram">[ROS 2 Jazzy Nodes / CLI in WSL2]
+   |  /nemo1..5/cmd (NemoCommand, 10-20 Hz)          ^  /nemo1..5/odom (Odometry, ~30 Hz)
+   v                                                  |
+[wsl_ros2_relay.py (Ubuntu 24.04, eth0 IP)] ----------+
+   |  UDP TX -> WIN_IP:15001 (JSON cmds)              ^  UDP RX <- 0.0.0.0:15002 (JSON poses)
+   |=============== Windows <-> WSL2 Boundary ========|
+   v                                                  |
+[ros2_sim_bridge_runner.py (Windows)] ----------------+
+   |  read_cmd(rid, timeout_s=0.5)                    ^  enqueue_camera_pose(rid, x, y, yaw)
+   v                                                  |
+[nemo_swarm_sim.py + nemo_control_replica.py (Isaac Sim 6.2.0, 100 Hz)]</div>
+
+    <ul>
+      <li><strong>Command port:</strong> UDP <code>15001</code> (WSL2 relay sends JSON commands to Windows gateway IP).</li>
+      <li><strong>Odometry port:</strong> UDP <code>15002</code> (Windows bridge sends JSON poses to WSL2 <code>eth0</code> IP via <code>NEMO_WSL_IP</code>).</li>
+      <li><strong>Command timeout:</strong> If no fresh command arrives within <code>0.5 s</code>, <code>read_cmd()</code> returns <code>(0.0, 0.0)</code>.</li>
+    </ul>
+
+    <h2 id="contract">3. Six-Point Simulator Contract</h2>
+    <ol>
+      <li><strong>Shared control &amp; parameters:</strong> Mirrors firmware control using <code>nemo_params.yaml</code>, explicitly excluding <code>thrust_offset_deg</code> in simulation.</li>
+      <li><strong>100 Hz physics loop:</strong> Control executes inside Isaac Sim's physics step rather than an unsynchronized UI callback.</li>
+      <li><strong>Simulated compass feedback:</strong> Heading PID consumes delayed/noisy compass estimates&mdash;never raw ground-truth yaw.</li>
+      <li><strong>Thruster &amp; drag fidelity:</strong> Models dead zone, saturation, per-motor scaling, and hydrodynamic water drag.</li>
+      <li><strong>Continuous camera-rate <code>odom</code>:</strong> ~30 Hz stream with delay/noise, stamped on publication, <code>frame_id: map</code>, <code>child_frame_id: nemoN/base_link</code>, and zeroed <code>twist</code> and covariances.</li>
+      <li><strong>Strict ROS 2 isolation:</strong> No cross-robot shared memory; each robot reads only its own command and publishes only its own pose.</li>
+    </ol>
+
+    <h2 id="workspace">4. Files &amp; Workspace Layout</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>C:
+athanp-main\isaacsim_nemo
+emo_swarm_sim.py</code></td>
+          <td>Main Isaac Sim swarm scene, physics callback, and robot spawner.</td>
+        </tr>
+        <tr>
+          <td><code>C:
+athanp-main\isaacsim_nemo
+emo_control_replica.py</code></td>
+          <td>ESP32-parity heading PID, mixer, deadband, saturation, and drag model.</td>
+        </tr>
+        <tr>
+          <td><code>C:
+athanp-main\isaacsim_nemoos2_sim_bridge_runner.py</code></td>
+          <td>Threaded UDP bridge runner supporting <code>NEMO_WSL_IP</code>.</td>
+        </tr>
+        <tr>
+          <td><code>C:
+athanp-main\isaacsim_nemo	est_replica_parity.py</code></td>
+          <td>Unit tests validating control parity vectors and PID reset behavior.</td>
+        </tr>
+        <tr>
+          <td><code>C:
+athanp-main\isaacsim_nemoun_nemo_swarm_sim.bat</code></td>
+          <td>Windows launcher wrapping <code>C:\isaacsim6_2\python.bat</code> and Kit arguments.</td>
+        </tr>
+        <tr>
+          <td><code>~/ros2_ws/wsl_ros2_relay.py</code></td>
+          <td>WSL2 ROS 2 Jazzy relay node bridging UDP ports 15001/15002 and ROS 2 topics.</td>
+        </tr>
+        <tr>
+          <td><code>~/ros2_ws/src/nemo_interfaces</code></td>
+          <td>ROS 2 interface package defining <code>NemoCommand.msg</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="setup">5. Installation &amp; Build Tutorial</h2>
+    <h3>5.1 Build <code>nemo_interfaces</code> in WSL2</h3>
+    <pre><code>mkdir -p ~/ros2_ws/src
+cp -r /mnt/c/nathanp-main/ros2/src/nemo_interfaces ~/ros2_ws/src/
+cd ~/ros2_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select nemo_interfaces
+source ~/ros2_ws/install/setup.bash
+ros2 interface show nemo_interfaces/msg/NemoCommand</code></pre>
+
+    <h3>5.2 Configure Windows Environment &amp; Firewall</h3>
+    <pre><code>REM In Windows cmd.exe
+set "ISAACSIM_PATH=C:\isaacsim6_2"
+setx ISAACSIM_PATH "C:\isaacsim6_2"
+
+REM In Administrator cmd.exe (allow UDP 15001-15002 on Private profile)
+netsh advfirewall firewall add rule name="NemoSim UDP 15001-15002" dir=in action=allow protocol=UDP localport=15001,15002 profile=private</code></pre>
+
+    <h3>5.3 Run Parity Unit Tests</h3>
+    <pre><code>cd /d C:
+athanp-main\isaacsim_nemo
+python -m unittest -v test_replica_parity.py</code></pre>
+
+    <h2 id="running">6. Running Dry Runs (Headless &amp; GUI)</h2>
+    <h3>Terminal 1 &mdash; WSL2 Relay</h3>
+    <pre><code>source /opt/ros/jazzy/setup.bash
+source ~/ros2_ws/install/setup.bash
+ip -4 addr show eth0 | awk '/inet / {print $2}' | cut -d/ -f1
+WIN_IP=$(ip route show | awk '/default/ {print $3}')
+echo "Windows gateway IP: $WIN_IP"
+python3 ~/ros2_ws/wsl_ros2_relay.py --win-ip "$WIN_IP"</code></pre>
+
+    <h3>Terminal 2 &mdash; Isaac Sim (Headless or GUI)</h3>
+    <pre><code>cd /d C:
+athanp-main\isaacsim_nemo
+set "NEMO_WSL_IP=172.22.229.35"
+
+REM Headless dry run (no window)
+run_nemo_swarm_sim.bat --headless --no-lidar
+
+REM GUI dry run (opens desktop viewport window)
+run_nemo_swarm_sim.bat --no-lidar</code></pre>
+
+    <h3>Terminal 3 &mdash; Command Burst &amp; Timeout Quiescence</h3>
+    <pre><code>source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash && echo "=== 1) Rate check ===" && timeout 3 ros2 topic hz /nemo1/odom 2>&amp;1 | grep -E "average rate|std dev|WARNING" || true && echo "=== 2) Burst /nemo1/cmd (2 s) ===" && ros2 topic pub -r 10 -t 20 /nemo1/cmd nemo_interfaces/msg/NemoCommand "{header: {frame_id: 'map'}, direction: 0.0, thrust: 0.25}" && echo "=== 3) Position immediately after burst ===" && timeout 2 ros2 topic echo /nemo1/odom --once --field pose.pose.position && sleep 1.5 && timeout 2 ros2 topic echo /nemo1/odom --once --field pose.pose.position && sleep 1.0 && timeout 2 ros2 topic echo /nemo1/odom --once --field pose.pose.position</code></pre>
+
+    <h2 id="verification">7. Verification &amp; Sign-Off Results</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Check</th>
+          <th>Result</th>
+          <th>Observed Metric</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Parity Unit Tests</td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td><code>Ran 2 tests in 0.009s ... OK</code></td>
+        </tr>
+        <tr>
+          <td><code>/nemo1/odom</code> Rate</td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td>30.008 Hz (<code>std dev: 0.00012s</code>)</td>
+        </tr>
+        <tr>
+          <td>Swarm Coverage (<code>nemo1</code>&ndash;<code>nemo5</code>)</td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td>All 5 topics ~30.00&ndash;30.02 Hz, <code>frame_id: map</code>, zeroed twist</td>
+        </tr>
+        <tr>
+          <td>0.5 s Timeout &amp; Drag Quiescence</td>
+          <td><span class="badge-pass">PASS</span></td>
+          <td>Settled around <code>(-0.547, 1.674)</code> &rarr; <code>(-0.550, 1.680)</code> post-burst</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="bridge-code">8. Reference: Bridge Runner Code</h2>
+    <p><code>ros2_sim_bridge_runner.py</code> implements <code>Ros2BridgeRunner</code> and <code>_UdpBridgeNode</code> with thread-safe command and pose queues, clamping thrust to <code>[0.0, 1.0]</code> and defaulting to <code>NEMO_WSL_IP</code>.</p>
+    <pre><code>class Ros2BridgeRunner:
+    def __init__(self, robot_ids=(1, 2, 3, 4, 5), odom_rate_hz=30.0,
+                 wsl_ip=None, wsl_odom_port=None, cmd_listen_port=None):
+        resolved_ip = (wsl_ip or os.environ.get("NEMO_WSL_IP") or "127.0.0.1").strip()
+        ...</code></pre>
+
+    <h2 id="debugging">9. Debugging &amp; Troubleshooting</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Symptom</th>
+          <th>Root Cause</th>
+          <th>Fix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>timeout 5 ros2 topic echo /nemo1/odom</code> returns nothing</td>
+          <td>Relay stopped, wrong <code>NEMO_WSL_IP</code>, or firewall blocking UDP</td>
+          <td>Restart <code>wsl_ros2_relay.py</code>, verify <code>eth0</code> IP matches <code>NEMO_WSL_IP</code>, add firewall rule as Admin.</td>
+        </tr>
+        <tr>
+          <td><code>Waiting for at least 1 matching subscription(s)...</code></td>
+          <td><code>wsl_ros2_relay.py</code> not running or sourced in wrong workspace</td>
+          <td>Source <code>/opt/ros/jazzy/setup.bash</code> and <code>~/ros2_ws/install/setup.bash</code>, start relay.</td>
+        </tr>
+        <tr>
+          <td><code>topic name '/nemo1/odom.' is invalid</code></td>
+          <td>Trailing period in CLI argument</td>
+          <td>Remove trailing dot from topic name.</td>
+        </tr>
+        <tr>
+          <td><code>ModuleNotFoundError: No module named 'rclpy'</code> in Windows Python</td>
+          <td>Isaac Sim's Windows Python does not use WSL2 ROS 2 packages</td>
+          <td>Expected; use the UDP bridge (<code>ros2_sim_bridge_runner.py</code>) instead of importing <code>rclpy</code> in Isaac Sim.</td>
+        </tr>
+        <tr>
+          <td>No Isaac Sim GUI window appears</td>
+          <td><code>--headless</code> flag passed to launcher</td>
+          <td>Run <code>run_nemo_swarm_sim.bat --no-lidar</code> without <code>--headless</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="safety">10. Hardware &amp; Pre-Pool Safety</h2>
+    <div class="callout warn">
+      <strong>Before Pool or ESP32 Hardware Tests:</strong>
+      Confirm low-thrust <code>direction = 0.0</code> translates along <code>+x</code> and <code>direction = 1.5708</code> (<code>&pi;/2</code>) translates along <code>+y</code>, verify manual kill/stop response, keep <code>thrust_offset_deg</code> calibrated only on real hardware (never in sim), and re-run <code>test_replica_parity.py</code> after any controller edits.
+    </div>
+  </main>
+</body>
+</html>
